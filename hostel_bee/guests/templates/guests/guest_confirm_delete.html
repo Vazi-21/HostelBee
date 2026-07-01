@@ -1,0 +1,10 @@
+{% extends 'general/base.html' %}
+{% block title %}Удаление гостя{% endblock %}
+{% block content %}
+    <p>Вы уверены, что хотите удалить гостя "{{ object.full_name }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a href="{% url 'guests:guest_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+{% endblock %}

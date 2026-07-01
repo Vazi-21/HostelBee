@@ -1,0 +1,18 @@
+{% extends 'general/base.html' %}
+{% load static %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4">Добро пожаловать в Отель Пчела</h1>
+            <p class="lead">Управление гостями отеля</p>
+            <a href="{% url 'guests:guest_list' %}" class="btn attention btn-lg mt-3">
+                📋 Список гостей
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

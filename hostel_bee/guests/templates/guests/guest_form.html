@@ -1,0 +1,32 @@
+{% extends 'general/base.html' %}
+{% load static %}
+{% load bootstrap_icons %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактирование гостя{% else %}Добавление гостя{% endif %}
+{% endblock %}
+
+{% block h %}
+    {% if form.instance.pk %}Редактирование гостя{% else %}Добавление гостя{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card attention-border">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn attention">
+                            {% if form.instance.pk %}Сохранить изменения{% else %}Сохранить{% endif %}
+                        </button>
+                        <a href="{% url 'guests:guest_list' %}" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+# PREP {
+STUDENT_FULL_NAME_RUS = "Вазинге"
+PROJECT_NAME_RUS = "Отель Пчела"
+PROJECT_DESCRIPTION =  "Отель пчела: лучшие номера"
+MAIN_BACKGROUND_COLOR = "#FFFFFF"
+AUX_BACKGROUND_COLOR = "#f1fe39"
+ATTENTION_COLOR = "#3964fe"
+# } PREP

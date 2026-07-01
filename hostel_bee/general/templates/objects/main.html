@@ -1,0 +1,18 @@
+{% load static %}
+{% load bootstrap_icons %}
+<div style="grid-template-columns: 4fr 1fr;" class="d-grid mb-3 mt-3 gap-0 {% if not user.is_superuser %}pb-3{% endif %} position-relative attention-border">
+    <div class="p-2 ms-3 mt-3 attention-border-left attention-border-top attention-border-bottom">
+        <p><strong>{{ object.full_name }}</strong></p>
+        <p>Пол: {{ object.gender.gender_name }}</p>
+        <p>Дата рождения: {{ object.birthday|date:"d.m.Y" }}</p>
+        {# для оценки 3 не выводим количество остановок #}
+    </div>
+    <div class="p-2 me-3 mt-3 attention-border-right attention-border-top attention-border-bottom position-relative text-center">
+        <p>Статус: {{ object.status.status_name }}</p>
+        {# здесь можно оставить кнопку "История", но для 3 она не обязательна #}
+    </div>
+    {# ссылка на редактирование – для 3 не нужна, но можно оставить #}
+    {% if user.is_superuser %}
+        <a href="#" class="stretched-link"></a>
+    {% endif %}
+</div>

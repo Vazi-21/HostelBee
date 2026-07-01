@@ -1,0 +1,35 @@
+{% extends 'general/base.html' %}
+{% load static %}
+{% load bootstrap_icons %}
+
+{% block title %}Список гостей{% endblock %}
+{% block h %}Список гостей{% endblock %}
+
+{% block content %}
+    <div class="mb-3">
+        <a class="btn attention" href="{% url 'guests:guest_add' %}">➕ Добавить гостя</a>
+    </div>
+
+    {% for guest in guests %}
+        <div class="card mb-3 attention-border">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ guest.full_name }}</strong>
+                    <span class="badge bg-secondary ms-2">{{ guest.gender.gender_name }}</span>
+                    <span class="ms-2 text-muted">{{ guest.birthday|date:"d.m.Y" }}</span>
+                </div>
+                <div>
+                    <a href="{% url 'guests:guest_detail' guest.pk %}" class="btn btn-sm btn-outline-info">
+                        {% bs_icon 'eye' %} Подробнее
+                    </a>
+                    <a href="{% url 'guests:guest_edit' guest.pk %}" class="btn btn-sm btn-warning">
+                        {% bs_icon 'pencil' %} Редактировать
+                    </a>
+                    <a href="{% url 'guests:guest_delete' guest.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">Нет гостей.</div>
+    {% endfor %}
+{% endblock %}

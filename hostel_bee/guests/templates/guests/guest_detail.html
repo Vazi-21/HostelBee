@@ -1,0 +1,11 @@
+{% extends 'general/base.html' %}
+{% block title %}Данные гостя{% endblock %}
+{% block h %}Карточка гостя{% endblock %}
+{% block content %}
+    <p><strong>ФИО:</strong> {{ guest.full_name }}</p>
+    <p><strong>Дата рождения:</strong> {{ guest.birthday|date:"d.m.Y" }}</p>
+    <p><strong>Пол:</strong> {{ guest.gender.gender_name }}</p>
+    <p><strong>Статус:</strong> {{ guest.status.status_name }}</p>
+    <a href="{% url 'guests:guest_list' %}" class="btn btn-secondary">Назад</a>
+    <a href="{% url 'guests:guest_edit' guest.pk %}" class="btn attention">Редактировать</a>
+{% endblock %}
